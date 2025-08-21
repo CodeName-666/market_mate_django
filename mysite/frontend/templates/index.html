@@ -1,81 +1,103 @@
-{% extends 'base.html' %}
-{% load static tailwind_tags %}
+{% load static %}
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MarketMate</title>
+  <link rel="stylesheet" href="{% static 'styles.css' %}" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" />
+  <!-- Optional: Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="site">
+  <header class="nav">
+    <div class="container nav__inner">
+      <a class="brand" href="#">
+        <span class="brand__logo" aria-hidden="true">
+          <!-- Tag/Preis-Schild-Icon (Platzhalter) -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="22" height="22">
+            <path d="M3 7l8-4 10 5-8 4L3 7z" stroke-width="2" />
+            <circle cx="8.5" cy="7" r="1.2" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand__name">MarketMate</span>
+      </a>
 
-{% block content %}
-<div class="flex flex-col min-h-screen bg-gray-50 dark:bg-gray-900/50">
-    <header class="container mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-        {# Replace with your logo or site title #}
-        <div class="flex items-center">
- <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6 text-primary mr-2"><path d="M10.45 1.2L2.24 9.41a2 2 0 0 0-.29 2.14l1.56 4.36c.33.93 1.13 1.6.28 1.11L2.24 18.5c-1.1 1.2-.3 3.1.9 3.1h3.82a2 2 0 0 0 1.41-.59l8.21-8.21a2 2 0 0 0-.15-2.96L10.45 1.2z"></path><path d="m18.5 2.5-1.8 1.8"></path><path d="m19.2 3.2-1.8 1.8"></path><path d="m20 4-1.8 1.8"></path></svg>
-            <span class="text-2xl font-bold font-headline tracking-tight">MarketMate</span>
-        </div>
- <a href="{% url 'login' %}" class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 hover:bg-accent hover:text-accent-foreground h-10 px-4 py-2">
-            Login
-            {# Add Login icon here if you have one in your static files #}
-            {# <img src="{% static 'path/to/login-icon.svg' %}" alt="Login" class="ml-2 h-4 w-4"> #}
+      <nav class="nav__actions">
+        <a class="nav__link" href="#">Participant Login</a>
+        <a class="btn btn--primary" href="#">
+          Organization Login
+          <span class="btn__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M13 5l7 7-7 7"/>
+            </svg>
+          </span>
         </a>
-    </header>
-    <main class="flex-grow flex items-center">
-        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-12">
-                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold font-headline tracking-tight">
-                    Willkommen bei MarketMate
-                </h1>
-                <p class="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-                    Ihre moderne All-in-One-Lösung für Flohmärkte. Wählen Sie Ihre Rolle, um loszulegen.
-                </p>
-            </div>
-            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-                <div class="rounded-lg border bg-card text-card-foreground shadow-sm hover:shadow-xl hover:border-primary/50 transition-all duration-300">
-                    <div class="flex flex-col p-6">
-                        <div class="p-3 bg-primary/10 rounded-full w-fit mb-4">
-                            {# Add Building icon here if you have one in your static files #}
-                            {# <img src="{% static 'path/to/building-icon.svg' %}" alt="Building" class="h-8 w-8 text-primary"> #}
- <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-8 w-8 text-primary"><rect width="16" height="20" x="4" y="2" rx="2"></rect><path d="M9 22v-4c0-.66.3-1 .6-1.46A4.9 4.9 0 0 1 12 15c.4 0 .78.1 1.15.55.3.46.6 1.3.6 1.45v4"></path><path d="M8 6h.01"></path><path d="M16 6h.01"></path><path d="M17 10h.01"></path><path d="M7 10h.01"></path><path d="M17 14h.01"></path><path d="M7 14h.01"></path></svg>
-                        </div>
-                        <h3 class="text-2xl font-semibold leading-none tracking-tight">Für Organisatoren</h3>
-                        <p class="text-muted-foreground mt-2">
-                            Verwalten Sie mehrere Märkte, Mitglieder und Finanzen an einem zentralen Ort.
-                        </p>
-                    </div>
-                    <div class="p-6 pt-0">
-                        <a href="{% url 'for-organizations' %}" class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2 w-full">
- Infos für Organisationen
-                            {# <img src="{% static 'path/to/arrow-right-icon.svg' %}" alt="Arrow Right" class="ml-2 h-5 w-5"> #}
- <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ml-2 h-5 w-5"><path d="M5 12h14"></path><polyline points="12 5 19 12 12 19"></polyline></svg>
-                        </a>
-                    </div>
-                </div>
-                <div class="rounded-lg border bg-card text-card-foreground shadow-sm hover:shadow-xl hover:border-primary/50 transition-all duration-300">
-                    <div class="flex flex-col p-6">
-                        <div class="p-3 bg-primary/10 rounded-full w-fit mb-4">
-                            {# Add Users icon here if you have one in your static files #}
-                            {# <img src="{% static 'path/to/users-icon.svg' %}" alt="Users" class="h-8 w-8 text-primary"> #}
- <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-8 w-8 text-primary"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-                        </div>
-                        <h3 class="text-2xl font-semibold leading-none tracking-tight">Für Teilnehmer</h3>
-                        <p class="text-muted-foreground mt-2">
-                            Melden Sie sich als Verkäufer oder Helfer an, verwalten Sie Artikel und behalten Sie den Überblick.
-                        </p>
-                    </div>
-                    <div class="p-6 pt-0">
-                        <a href="{% url 'for-participants' %}" class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2 w-full">
- Infos für Teilnehmer
-                            {# <img src="{% static 'path/to/arrow-right-icon.svg' %}" alt="Arrow Right" class="ml-2 h-5 w-5"> #}
- <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ml-2 h-5 w-5"><path d="M5 12h14"></path><polyline points="12 5 19 12 12 19"></polyline></svg>
-                        </a>
-                    </div>
-                </div>
-            </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <h1 class="hero__title">Willkommen bei MarketMate</h1>
+      <p class="hero__subtitle">
+        Ihre moderne All-in-One-Lösung für Flohmärkte. Wählen Sie Ihre Rolle, um loszulegen.
+      </p>
+    </section>
+
+    <section class="cards container">
+      <article class="card">
+        <div class="card__icon">
+          <!-- Gebäude-Icon -->
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="4" y="3" width="16" height="18" rx="2"></rect>
+            <path d="M9 7h6M9 11h6M9 15h6"></path>
+          </svg>
         </div>
-    </main>
-    <footer class="container mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-muted-foreground flex justify-between items-center">
- <div class="flex items-center">
-            <div class="bg-gray-700 text-white rounded-full h-8 w-8 flex items-center justify-center text-sm font-bold mr-2">N</div>
-            <p>&copy; 2025 MarketMate. All rights reserved.</p>
- </div>
- {# Placeholder for the second icon if needed #}
- {# <div class="bg-gray-700 text-white rounded-full h-8 w-8 flex items-center justify-center text-sm font-bold">Icon 2</div> #}
-    </footer>
-</div>
-{% endblock content %}
+        <h2 class="card__title">Für Organisatoren</h2>
+        <p class="card__text">
+          Verwalten Sie mehrere Märkte, Mitglieder und Finanzen an einem zentralen Ort.
+        </p>
+        <a class="btn btn--primary btn--wide" href="#">
+          Infos für Organisationen
+          <span class="btn__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M13 5l7 7-7 7"/>
+            </svg>
+          </span>
+        </a>
+      </article>
+
+      <article class="card">
+        <div class="card__icon">
+          <!-- Personengruppe-Icon -->
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="8" r="3"></circle>
+            <path d="M2 21a7 7 0 0 1 14 0"></path>
+            <circle cx="17" cy="11" r="2"></circle>
+          </svg>
+        </div>
+        <h2 class="card__title">Für Teilnehmer</h2>
+        <p class="card__text">
+          Melden Sie sich als Verkäufer oder Helfer an, verwalten Sie Artikel und behalten Sie den Überblick.
+        </p>
+        <a class="btn btn--primary btn--wide" href="#">
+          Infos für Teilnehmer
+          <span class="btn__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M13 5l7 7-7 7"/>
+            </svg>
+          </span>
+        </a>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      © 2025 MarketMate. All rights reserved.
+    </div>
+  </footer>
+</body>
+</html>
