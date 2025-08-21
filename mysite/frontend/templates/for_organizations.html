@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% load static tailwind_tags %}
+
+{% block title %}For Organizations - MarketMate{% endblock title %}
+
+{% block content %}
+<div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <h1 class="text-4xl font-bold text-center text-primary mb-8">Für Organisatoren</h1>
+    <p class="text-lg text-muted-foreground text-center max-w-2xl mx-auto">
+        Hier finden Organisatoren alle Informationen, die sie benötigen, um ihre Märkte mit MarketMate zu verwalten. Erfahren Sie, wie Sie Märkte erstellen, Teilnehmer verwalten und Finanzen im Blick behalten können.
+    </p>
+
+    <div class="mt-10 text-center">
+        <a href="{% url 'index' %}" class="text-primary-foreground bg-primary hover:bg-primary/90 px-6 py-3 rounded-md text-lg font-medium transition-colors">
+            Zurück zur Startseite
+        </a>
+    </div>
+</div>
+{% endblock content %}
